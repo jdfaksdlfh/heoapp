@@ -190,7 +190,13 @@ def get_catalog(storage=None) -> list[dict[str, Any]]:
             if _storage_instance is None:
                 _storage_instance = Storage()
             return _storage_instance
+    try:
     from data.seed_formulas import SEED_FORMULAS
+except ModuleNotFoundError:
+    try:
+        from src.data.seed_formulas import SEED_FORMULAS
+    except ModuleNotFoundError:
+        SEED_FORMULAS = []
 
     storage = storage or get_storage()
     deleted = storage.deleted_ids()
