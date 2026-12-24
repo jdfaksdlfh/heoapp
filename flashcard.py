@@ -29,15 +29,34 @@ except ModuleNotFoundError:
     from catalog import chapter_short_name, get_catalog, section_name
 from data.chapters import CHAPTERS, CHAPTER_BY_ID
 from ui.assets import inject_assets, set_body_scroll
-from ui.components import (
-    add_button,
-    go,
-    navbar,
-    query_params,
-    render_latex,
-    render_rich_math,
-)
+try:
+    from data.chapters import CHAPTERS, CHAPTER_BY_ID
+except ModuleNotFoundError:
+    from chapters import CHAPTERS, CHAPTER_BY_ID
 
+try:
+    from ui.assets import inject_assets, set_body_scroll
+except ModuleNotFoundError:
+    from assets import inject_assets, set_body_scroll
+
+try:
+    from ui.components import (
+        add_button,
+        go,
+        navbar,
+        query_params,
+        render_latex,
+        render_rich_math,
+    )
+except ModuleNotFoundError:
+    from components import (
+        add_button,
+        go,
+        navbar,
+        query_params,
+        render_latex,
+        render_rich_math,
+    )
 @ui.page('/review/flashcard')
 def flashcard_page() -> None:
     inject_assets()
