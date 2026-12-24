@@ -6,27 +6,70 @@ from typing import Any
 
 from nicegui import ui
 
-from core.storage import get_storage
-from data.catalog import (
-    chapter_short_name,
-    get_catalog,
-    normalize_ascii,
-    search_formulas,
-    section_name,
-    sort_formulas,
-    suggest_formulas,
-    topic_name,
-)
-from data.chapters import CHAPTERS, CHAPTER_BY_ID, KEYWORD_CHIPS, SECTION_BY_ID
-from ui.assets import inject_assets, set_body_scroll
-from ui.components import (
-    add_button,
-    go,
-    navbar,
-    query_params,
-    render_detail,
-    render_formula_card,
-)
+try:
+    from core.storage import get_storage
+except ModuleNotFoundError:
+    from storage import Storage
+
+    _storage_instance = None
+
+    def get_storage():
+        global _storage_instance
+        if _storage_instance is None:
+            _storage_instance = Storage()
+        return _storage_instance
+
+try:
+    from data.catalog import (
+        chapter_short_name,
+        get_catalog,
+        normalize_ascii,
+        search_formulas,
+        section_name,
+        sort_formulas,
+        suggest_formulas,
+        topic_name,
+    )
+except ModuleNotFoundError:
+    from catalog import (
+        chapter_short_name,
+        get_catalog,
+        normalize_ascii,
+        search_formulas,
+        section_name,
+        sort_formulas,
+        suggest_formulas,
+        topic_name,
+    )
+
+try:
+    from data.chapters import CHAPTERS, CHAPTER_BY_ID, KEYWORD_CHIPS, SECTION_BY_ID
+except ModuleNotFoundError:
+    from chapters import CHAPTERS, CHAPTER_BY_ID, KEYWORD_CHIPS, SECTION_BY_ID
+
+try:
+    from ui.assets import inject_assets, set_body_scroll
+except ModuleNotFoundError:
+    from assets import inject_assets, set_body_scroll
+
+try:
+    from ui.components import (
+        add_button,
+        go,
+        navbar,
+        query_params,
+        render_detail,
+        render_formula_card,
+    )
+except ModuleNotFoundError:
+    from components import (
+        add_button,
+        go,
+        navbar,
+        query_params,
+        render_detail,
+        render_formula_card,
+    )
 
 @ui.page('/library')
 def library_page() -> None:
