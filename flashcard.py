@@ -11,7 +11,18 @@ try:
     from core.review import build_deck
 except ModuleNotFoundError:
     from review import build_deck
-from core.storage import get_storage
+try:
+    from core.storage import get_storage
+except ModuleNotFoundError:
+    from storage import Storage
+
+    _storage_instance = None
+
+    def get_storage():
+        global _storage_instance
+        if _storage_instance is None:
+            _storage_instance = Storage()
+        return _storage_instance
 from data.catalog import chapter_short_name, get_catalog, section_name
 from data.chapters import CHAPTERS, CHAPTER_BY_ID
 from ui.assets import inject_assets, set_body_scroll
