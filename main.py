@@ -18,14 +18,7 @@ import landing  # noqa: F401
 import library  # noqa: F401
 import quiz  # noqa: F401
 import saved  # noqa: F401
-from ui.pages import (  # noqa: F401
-    admin,
-    flashcard,
-    landing,
-    library,
-    quiz,
-    saved,
-)
+
 
 
 def main() -> None:
