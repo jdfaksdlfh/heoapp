@@ -175,7 +175,7 @@ def seed_formulas() -> list[dict[str, Any]]:
 
 
 def get_catalog(storage=None) -> list[dict[str, Any]]:
-    try:
+try:
     from core.storage import get_storage
 except ModuleNotFoundError:
     from storage import Storage
