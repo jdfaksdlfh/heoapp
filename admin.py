@@ -32,13 +32,14 @@ except ModuleNotFoundError:
         if _storage_instance is None:
             _storage_instance = Storage()
         return _storage_instance
-from data.catalog import (
-    get_catalog,
-    normalize_ascii,
-    normalize_formula,
-    section_name,
-    seed_formulas,
-)
+try:
+    from data.catalog import (
+        # dán/giữ nguyên các tên đang có trong ngoặc
+    )
+except ModuleNotFoundError:
+    from catalog import (
+        # dán/giữ nguyên đúng các tên đó
+    )
 from data.chapters import CHAPTERS, SECTION_BY_ID
 from ui.assets import inject_assets, set_body_scroll
 from ui.components import add_button, navbar, render_latex_html
