@@ -23,7 +23,10 @@ except ModuleNotFoundError:
         if _storage_instance is None:
             _storage_instance = Storage()
         return _storage_instance
-from data.catalog import chapter_short_name, get_catalog, section_name
+try:
+    from data.catalog import chapter_short_name, get_catalog, section_name
+except ModuleNotFoundError:
+    from catalog import chapter_short_name, get_catalog, section_name
 from data.chapters import CHAPTERS, CHAPTER_BY_ID
 from ui.assets import inject_assets, set_body_scroll
 from ui.components import (
