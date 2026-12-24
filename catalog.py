@@ -175,7 +175,18 @@ def seed_formulas() -> list[dict[str, Any]]:
 
 
 def get_catalog(storage=None) -> list[dict[str, Any]]:
+    try:
     from core.storage import get_storage
+except ModuleNotFoundError:
+    from storage import Storage
+
+    _storage_instance = None
+
+    def get_storage():
+        global _storage_instance
+        if _storage_instance is None:
+            _storage_instance = Storage()
+        return _storage_instance
     from data.seed_formulas import SEED_FORMULAS
 
     storage = storage or get_storage()
