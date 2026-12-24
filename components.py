@@ -8,7 +8,10 @@ from typing import Any
 
 from nicegui import context, ui
 
-from core.storage import Storage
+try:
+    from core.storage import Storage
+except ModuleNotFoundError:
+    from storage import Storage
 from data.catalog import chapter_short_name, section_name, topic_name
 from data.chapters import CHAPTER_BY_ID
 
