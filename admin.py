@@ -20,7 +20,18 @@ except ModuleNotFoundError:
         if _storage_instance is None:
             _storage_instance = Storage()
         return _storage_instance
-from core.storage import get_storage
+try:
+    from core.storage import get_storage
+except ModuleNotFoundError:
+    from storage import Storage
+
+    _storage_instance = None
+
+    def get_storage():
+        global _storage_instance
+        if _storage_instance is None:
+            _storage_instance = Storage()
+        return _storage_instance
 from data.catalog import (
     get_catalog,
     normalize_ascii,
