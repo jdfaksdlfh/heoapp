@@ -6,18 +6,50 @@ from typing import Any
 
 from nicegui import ui
 
-from core.storage import get_storage
-from data.catalog import (
-    chapter_short_name,
-    get_catalog,
-    normalize_ascii,
-    section_name,
-    sort_formulas,
-)
-from data.chapters import CHAPTER_BY_ID
-from ui.assets import inject_assets, set_body_scroll
-from ui.components import add_button, go, navbar, query_params, render_latex
+try:
+    from core.storage import get_storage
+except ModuleNotFoundError:
+    from storage import Storage
 
+    _storage_instance = None
+
+    def get_storage():
+        global _storage_instance
+        if _storage_instance is None:
+            _storage_instance = Storage()
+        return _storage_instance
+
+try:
+    from data.catalog import (
+        chapter_short_name,
+        get_catalog,
+        normalize_ascii,
+        section_name,
+        sort_formulas,
+    )
+except ModuleNotFoundError:
+    from catalog import (
+        chapter_short_name,
+        get_catalog,
+        normalize_ascii,
+        section_name,
+        sort_formulas,
+    )
+
+try:
+    from data.chapters import CHAPTER_BY_ID
+except ModuleNotFoundError:
+    from chapters import CHAPTER_BY_ID
+
+try:
+    from ui.assets import inject_assets, set_body_scroll
+except ModuleNotFoundError:
+    from assets import inject_assets, set_body_scroll
+
+try:
+    from ui.components import add_button, go, navbar, query_params, render_latex
+except ModuleNotFoundError:
+    from components import add_button, go, navbar, query_params, render_latex
 @ui.page('/saved')
 def saved_page() -> None:
     inject_assets()
