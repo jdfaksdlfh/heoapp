@@ -12,6 +12,10 @@ from pathlib import Path
 from typing import Any, Iterator
 
 from config import DEFAULT_DB_PATH
+try:
+    from data.catalog import normalize_formula
+except ModuleNotFoundError:
+    from catalog import normalize_formula
 from data.catalog import normalize_formula
 
 log = logging.getLogger(__name__)
