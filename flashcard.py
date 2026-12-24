@@ -7,7 +7,10 @@ from urllib.parse import quote
 
 from nicegui import ui
 
-from core.review import build_deck
+try:
+    from core.review import build_deck
+except ModuleNotFoundError:
+    from review import build_deck
 from core.storage import get_storage
 from data.catalog import chapter_short_name, get_catalog, section_name
 from data.chapters import CHAPTERS, CHAPTER_BY_ID
