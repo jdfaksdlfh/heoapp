@@ -6,6 +6,10 @@ import re
 import unicodedata
 from typing import Any
 
+try:
+    from data.chapters import CHAPTER_BY_ID, SECTION_BY_ID
+except ModuleNotFoundError:
+    from chapters import CHAPTER_BY_ID, SECTION_BY_ID
 from data.chapters import CHAPTER_BY_ID, SECTION_BY_ID
 
 def normalize_ascii(value: str) -> str:
