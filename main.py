@@ -12,6 +12,12 @@ from nicegui import ui
 from config import HOST, PORT, RELOAD
 
 # Import các module trang để NiceGUI đăng ký route @ui.page(...)
+import admin  # noqa: F401
+import flashcard  # noqa: F401
+import landing  # noqa: F401
+import library  # noqa: F401
+import quiz  # noqa: F401
+import saved  # noqa: F401
 from ui.pages import (  # noqa: F401
     admin,
     flashcard,
