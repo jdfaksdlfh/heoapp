@@ -33,16 +33,19 @@ except ModuleNotFoundError:
             _storage_instance = Storage()
         return _storage_instance
 try:
-    from data.catalog import (
-        # dán/giữ nguyên các tên đang có trong ngoặc
-    )
+    from data.chapters import CHAPTERS, SECTION_BY_ID
 except ModuleNotFoundError:
-    from catalog import (
-        # dán/giữ nguyên đúng các tên đó
-    )
-from data.chapters import CHAPTERS, SECTION_BY_ID
-from ui.assets import inject_assets, set_body_scroll
-from ui.components import add_button, navbar, render_latex_html
+    from chapters import CHAPTERS, SECTION_BY_ID
+
+try:
+    from ui.assets import inject_assets, set_body_scroll
+except ModuleNotFoundError:
+    from assets import inject_assets, set_body_scroll
+
+try:
+    from ui.components import add_button, navbar, render_latex_html
+except ModuleNotFoundError:
+    from components import add_button, navbar, render_latex_html
 
 @ui.page('/admin')
 def admin_page() -> None:
