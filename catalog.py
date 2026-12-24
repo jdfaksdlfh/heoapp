@@ -170,7 +170,10 @@ def normalize_formula(raw: Any) -> dict[str, Any] | None:
 
 
 def seed_formulas() -> list[dict[str, Any]]:
-    from data.seed_formulas import SEED_FORMULAS
+    try:
+        from data.seed_formulas import SEED_FORMULAS
+    except ModuleNotFoundError:
+        from seed_formulas import SEED_FORMULAS
     return list(SEED_FORMULAS)
 
 
