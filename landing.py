@@ -6,11 +6,38 @@ from urllib.parse import quote
 
 from nicegui import ui
 
-from core.storage import get_storage
-from data.catalog import get_catalog
-from data.chapters import CHAPTERS, KEYWORD_CHIPS
-from ui.assets import inject_assets
-from ui.components import add_button, go, navbar
+try:
+    from core.storage import get_storage
+except ModuleNotFoundError:
+    from storage import Storage
+
+    _storage_instance = None
+
+    def get_storage():
+        global _storage_instance
+        if _storage_instance is None:
+            _storage_instance = Storage()
+        return _storage_instance
+
+try:
+    from data.catalog import get_catalog
+except ModuleNotFoundError:
+    from catalog import get_catalog
+
+try:
+    from data.chapters import CHAPTERS, KEYWORD_CHIPS
+except ModuleNotFoundError:
+    from chapters import CHAPTERS, KEYWORD_CHIPS
+
+try:
+    from ui.assets import inject_assets
+except ModuleNotFoundError:
+    from assets import inject_assets
+
+try:
+    from ui.components import add_button, go, navbar
+except ModuleNotFoundError:
+    from components import add_button, go, navbar
 
 @ui.page('/')
 def landing_page() -> None:
