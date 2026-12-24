@@ -16,7 +16,10 @@ try:
     from data.catalog import chapter_short_name, section_name, topic_name
 except ModuleNotFoundError:
     from catalog import chapter_short_name, section_name, topic_name
-from data.chapters import CHAPTER_BY_ID
+try:
+    from data.chapters import CHAPTER_BY_ID
+except ModuleNotFoundError:
+    from chapters import CHAPTER_BY_ID
 
 def safe_html(content: str, tag: str = 'div'):
     try:
