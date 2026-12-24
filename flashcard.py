@@ -27,8 +27,6 @@ try:
     from data.catalog import chapter_short_name, get_catalog, section_name
 except ModuleNotFoundError:
     from catalog import chapter_short_name, get_catalog, section_name
-from data.chapters import CHAPTERS, CHAPTER_BY_ID
-from ui.assets import inject_assets, set_body_scroll
 try:
     from data.chapters import CHAPTERS, CHAPTER_BY_ID
 except ModuleNotFoundError:
